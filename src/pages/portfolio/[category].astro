@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectPreviewCard from '../../components/ProjectPreviewCard.astro';
+import { categories, projectsByCategory, type ProjectCategory, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+	return categories.map((category) => ({
+		params: { category: category.slug },
+		props: {
+			category,
+			projects: projectsByCategory.get(category.slug) ?? [],
+		},
+	}));
+}
+
+const { category, projects } = Astro.props as { category: ProjectCategory; projects: Project[] };
+---
+
+<Layout title={`Portfolio | ${category.name}`} description={category.intro}>
+	<main id="main-content" class:list={['interior-shell', `accent-${category.accent}`]}>
+		<section class="interior-wrap space-y-8">
+			<header class="interior-hero rounded-[2rem]">
+				<div class="max-w-4xl space-y-6">
+					<p class="interior-kicker">Portfolio category</p>
+					<h1 class:list={['interior-title mt-5', `neon-${category.accent}`]}>{category.name}</h1>
+					<p class="max-w-3xl text-lg leading-8 text-white/78">{category.intro}</p>
+				</div>
+
+				<div class="mt-8 flex flex-wrap gap-3 text-sm text-white/78">
+					<span class="rounded-full border border-white/12 bg-white/6 px-4 py-2">{projects.length} prosjekter</span>
+					<span class="rounded-full border border-white/12 bg-white/6 px-4 py-2">Egne detaljsider</span>
+					<span class="rounded-full border border-white/12 bg-white/6 px-4 py-2">Lett å skanne</span>
+				</div>
+			</header>
+
+			<section aria-labelledby="project-list-heading" class="space-y-6">
+				<div class="flex items-end justify-between gap-6">
+					<div class="space-y-2">
+						<p class="interior-kicker">Selected work</p>
+						<h2 id="project-list-heading" class="section-title text-3xl text-white sm:text-4xl">
+							{category.title}
+						</h2>
+					</div>
+					<p class="hidden max-w-sm text-sm leading-7 text-white/54 lg:block">
+						Hver preview viser tittel, kategori og teaser først, med rolle og status som støtteinformasjon.
+					</p>
+				</div>
+
+				<div class="grid gap-6 lg:grid-cols-12">
+					<div class="lg:col-span-7">
+						<ProjectPreviewCard project={projects[0]} featured={true} />
+					</div>
+					<div class="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+						{projects.slice(1).map((project) => <ProjectPreviewCard project={project} />)}
+					</div>
+				</div>
+			</section>
+		</section>
+	</main>
+</Layout>

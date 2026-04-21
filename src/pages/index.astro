@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { categories } from '../data/projects';
+
+const panelStyles = [
+	{ panel: 'cyber-panel-spill', chipClass: 'neon-cyan', chipLabel: 'Open project' },
+	{ panel: 'cyber-panel-ux', chipClass: 'neon-pink', chipLabel: 'Read case' },
+	{ panel: 'cyber-panel-hobby', chipClass: 'neon-lime', chipLabel: 'Enter lab' },
+];
+---
+
+<Layout
+	title="Portfolio | Cyberpunk landing page"
+	description="Cyberpunk portfolio landing page with three full-screen entry points."
+	hideHeader={true}
+>
+	<Header landingOnlyMenu={true} />
+	<main id="main-content" class="landing-shell">
+		<section class="cyber-grid">
+			{categories.map((category, index) => (
+				<a class:list={['cyber-panel', panelStyles[index]?.panel]} href={`/portfolio/${category.slug}`}>
+					<div class="cyber-bolt"></div>
+					<div class="space-y-5">
+						<p class="cyber-kicker">{category.label}</p>
+						<h1 class:list={['cyber-title', panelStyles[index]?.chipClass]}>{category.name}</h1>
+						<p class="cyber-copy">{category.description}</p>
+					</div>
+					<span class:list={['cyber-chip', panelStyles[index]?.chipClass]}>{panelStyles[index]?.chipLabel}</span>
+				</a>
+			))}
+		</section>
+	</main>
+</Layout>

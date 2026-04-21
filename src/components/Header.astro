@@ -1,0 +1,137 @@
+---
+import { categories } from '../data/projects';
+
+interface Props {
+	landingOnlyMenu?: boolean;
+}
+
+const { landingOnlyMenu = false }: Props = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const isActive = (href: string) => pathname === href;
+const isPortfolio = pathname.startsWith('/portfolio/');
+---
+
+{
+	landingOnlyMenu ? (
+		<header class="pointer-events-none absolute inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 lg:px-10">
+			<div class="mx-auto flex max-w-7xl justify-end">
+				<details class="dropdown dropdown-end pointer-events-auto">
+					<summary
+						class="btn btn-square min-h-12 min-w-12 rounded-2xl border border-white/12 bg-slate-950/78 text-white shadow-[0_0_40px_rgba(8,15,35,0.45)] backdrop-blur-xl hover:bg-slate-900/90"
+						aria-label="Open navigation menu"
+					>
+						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+						</svg>
+					</summary>
+						<ul class="menu dropdown-content z-[60] mt-3 w-56 rounded-2xl border border-white/10 bg-slate-950/92 p-2 text-white shadow-2xl shadow-cyan-950/40 backdrop-blur-xl">
+							<li>
+								<a class:list={['min-h-11 rounded-xl', isActive('/om-meg') && 'active']} href="/om-meg">
+									Om meg
+								</a>
+							</li>
+							<li class="menu-title px-3 pt-3 text-[0.65rem] uppercase tracking-[0.24em] text-white/55">
+								<span>Portfolio</span>
+							</li>
+							{categories.map((category) => (
+								<li>
+									<a
+										class:list={[
+											'min-h-11 rounded-xl',
+											isActive(`/portfolio/${category.slug}`) && 'active',
+										]}
+										href={`/portfolio/${category.slug}`}
+									>
+										{category.name}
+									</a>
+								</li>
+							))}
+						</ul>
+					</details>
+				</div>
+		</header>
+	) : (
+<header class="sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-10">
+	<div class="mx-auto max-w-7xl rounded-[1.75rem] border border-white/12 bg-slate-950/70 shadow-[0_0_40px_rgba(8,15,35,0.45)] backdrop-blur-xl">
+		<div class="navbar min-h-0 px-3 py-2 sm:px-4">
+			<div class="navbar-start">
+				<a
+					class="btn btn-ghost h-auto min-h-11 min-w-11 gap-3 rounded-2xl px-2 py-2 normal-case text-white hover:bg-white/6"
+					href="/"
+					aria-label="Go to landing page"
+				>
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 160 56"
+						class="h-10 w-auto overflow-visible"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect x="3" y="4" width="54" height="48" rx="18" fill="oklch(0.2 0.02 95)" />
+						<path d="M18 31C18 20.5066 26.5066 12 37 12H58V44H37C26.5066 44 18 35.4934 18 25V31Z" fill="oklch(0.74 0.17 74)" />
+						<path d="M34 12H58V44H34C25.1634 44 18 36.8366 18 28C18 19.1634 25.1634 12 34 12Z" stroke="oklch(0.2 0.02 95)" stroke-width="3" />
+						<circle cx="38" cy="28" r="8" fill="oklch(0.2 0.02 95)" />
+						<path d="M73 18H90.5C99.0604 18 106 24.9396 106 33.5V38H88.5C79.9396 38 73 31.0604 73 22.5V18Z" fill="oklch(0.62 0.16 175)" />
+						<path d="M118 16L129.5 40L141 16" stroke="oklch(0.2 0.02 95)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M113 45H145" stroke="oklch(0.2 0.02 95)" stroke-width="5" stroke-linecap="round" />
+					</svg>
+					<span class="hidden text-left sm:block">
+						<span class="section-title block text-lg leading-none neon-cyan">SN Studio</span>
+						<span class="block text-xs uppercase tracking-[0.24em] text-white/45">Landing page</span>
+					</span>
+				</a>
+			</div>
+
+			<div class="navbar-end gap-2">
+				<a
+					class:list={[
+						'btn rounded-xl border px-4 text-white normal-case min-h-11 min-w-11',
+						isActive('/om-meg')
+							? 'border-cyan-300/50 bg-cyan-400/12 shadow-[0_0_18px_rgba(34,211,238,0.18)]'
+							: 'border-white/10 bg-white/4 hover:bg-white/8',
+					]}
+					href="/om-meg"
+				>
+					Om meg
+				</a>
+				<div class="dropdown dropdown-end">
+					<div
+						tabindex="0"
+						role="button"
+						class:list={[
+							'btn rounded-xl border px-4 text-white normal-case min-h-11 min-w-11',
+							isPortfolio
+								? 'border-pink-300/50 bg-pink-400/12 shadow-[0_0_18px_rgba(244,114,182,0.18)]'
+								: 'border-white/10 bg-white/4 hover:bg-white/8',
+						]}
+					>
+						Portfolio
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+							<path
+								fill-rule="evenodd"
+								d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 011.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+								clip-rule="evenodd"
+							></path>
+						</svg>
+					</div>
+					<ul
+						tabindex="0"
+						class="menu dropdown-content z-[60] mt-3 w-44 rounded-2xl border border-white/10 bg-slate-950/92 p-2 text-white shadow-2xl shadow-cyan-950/40 backdrop-blur-xl"
+					>
+						{categories.map((category) => (
+							<li>
+								<a class:list={['min-h-11 rounded-xl', isActive(`/portfolio/${category.slug}`) && 'active']} href={`/portfolio/${category.slug}`}>
+									{category.name}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</header>
+	)
+}

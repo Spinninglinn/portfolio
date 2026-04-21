@@ -1,0 +1,96 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+	project: Project;
+	featured?: boolean;
+}
+
+const { project, featured = false }: Props = Astro.props;
+
+const accentStyles = {
+	cyan: {
+		glow: 'from-cyan-300/26 via-cyan-300/8 to-transparent',
+		border: 'border-cyan-300/25',
+		badge: 'border-cyan-300/35 bg-cyan-300/12 text-cyan-100',
+		button: 'border-cyan-300/35 bg-cyan-300/12 text-cyan-50 hover:bg-cyan-300/18 focus-visible:outline-cyan-200',
+	},
+	pink: {
+		glow: 'from-pink-300/26 via-pink-300/8 to-transparent',
+		border: 'border-pink-300/25',
+		badge: 'border-pink-300/35 bg-pink-300/12 text-pink-100',
+		button: 'border-pink-300/35 bg-pink-300/12 text-pink-50 hover:bg-pink-300/18 focus-visible:outline-pink-200',
+	},
+	lime: {
+		glow: 'from-lime-300/24 via-lime-300/8 to-transparent',
+		border: 'border-lime-300/25',
+		badge: 'border-lime-300/35 bg-lime-300/12 text-lime-100',
+		button: 'border-lime-300/35 bg-lime-300/12 text-lime-50 hover:bg-lime-300/18 focus-visible:outline-lime-200',
+	},
+} as const;
+
+const accent = accentStyles[project.accent];
+const href = `/portfolio/${project.categorySlug}/${project.slug}`;
+const titleId = `project-title-${project.slug}`;
+const teaserId = `project-teaser-${project.slug}`;
+---
+
+<article
+	class:list={[
+		'group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] border bg-slate-950/78 p-6 shadow-[0_24px_80px_rgba(4,8,20,0.34)] backdrop-blur-xl',
+		accent.border,
+		featured && 'min-h-[25rem] justify-between p-7 sm:p-8',
+	]}
+>
+	<div class:list={['pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br opacity-90', accent.glow]} aria-hidden="true"></div>
+	<div
+		class="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-white/0 via-white/45 to-white/0"
+		aria-hidden="true"
+	></div>
+
+	<div class="space-y-5">
+		<div class="flex flex-wrap items-center gap-3">
+			<span class:list={['rounded-full border px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em]', accent.badge]}>
+				{project.category}
+			</span>
+			<span class="text-xs uppercase tracking-[0.22em] text-white/45">{project.year}</span>
+		</div>
+
+		<div class="space-y-3">
+			<h2 id={titleId} class="section-title text-3xl leading-none text-white sm:text-4xl">
+				{project.title}
+			</h2>
+			<p id={teaserId} class="max-w-xl text-sm leading-7 text-white/72 sm:text-base">
+				{project.teaser}
+			</p>
+		</div>
+	</div>
+
+	<dl class:list={['mt-8 grid gap-4 text-sm', featured ? 'sm:grid-cols-2' : 'sm:grid-cols-1']}>
+		<div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+			<dt class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-white/48">Role</dt>
+			<dd class="mt-2 text-base leading-6 text-white/88">{project.role}</dd>
+		</div>
+		<div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+			<dt class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-white/48">Status</dt>
+			<dd class="mt-2 text-base leading-6 text-white/88">{project.status}</dd>
+		</div>
+	</dl>
+
+	<div class="mt-8 flex items-end justify-between gap-4">
+		<p class="max-w-md text-sm leading-6 text-white/55">
+			{project.tagline}
+		</p>
+		<a
+			href={href}
+			aria-labelledby={titleId}
+			aria-describedby={teaserId}
+			class:list={[
+				'inline-flex min-h-12 items-center justify-center rounded-2xl border px-4 text-sm font-semibold tracking-[0.08em] outline-offset-4 transition focus-visible:outline-2',
+				accent.button,
+			]}
+		>
+			See project
+		</a>
+	</div>
+</article>
